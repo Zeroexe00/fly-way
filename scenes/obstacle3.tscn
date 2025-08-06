@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://c6t7vyqyervv5"]
+
+[ext_resource type="Script" uid="uid://ctled516jdjht" path="res://scripts/modules.gd" id="1_h1xlw"]
+[ext_resource type="PackedScene" uid="uid://c6lgqxu7qpxhd" path="res://assets/3D/spike-block-wide.glb" id="2_ri70b"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h1xlw"]
+size = Vector3(0.583611, 2.12175, 0.58744)
+
+[node name="Node3D" type="Node3D"]
+script = ExtResource("1_h1xlw")
+
+[node name="spike-block-wide2" parent="." instance=ExtResource("2_ri70b")]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0.490504, 0, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="spike-block-wide2"]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, 2.14406e-08, 0.490504, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="spike-block-wide2/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.000930741, 0.0171443, -0.00343321)
+shape = SubResource("BoxShape3D_h1xlw")
+
+[node name="Area3D" type="Area3D" parent="spike-block-wide2/StaticBody3D"]
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="spike-block-wide2/StaticBody3D/Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0296058, 0.0255508, 0.0228081)
+shape = SubResource("BoxShape3D_h1xlw")
+
+[connection signal="body_entered" from="spike-block-wide2/StaticBody3D/Area3D" to="." method="_on_area_3d_body_entered"]

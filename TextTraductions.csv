@@ -1,0 +1,14 @@
+keys,es,en
+menu_btn_start,Jugar,Start
+btn_exit,Salir,Exit
+music_volume,Volumen música,Music Volume
+effect_volume,Volumen efectos,Effect Volume
+principal_label_fps_counter,FPS,FPS Counter
+btn_credits,Creditos,Credits
+ui_score,Puntos,Score
+instruction,"Instrucción: Espacio para batir las alas
+A o D para moverte
+F para gritar","Instruction: Space to flap your wings
+A or D to move
+F to whistle"
+lenguage,Lenguaje,lenguage

@@ -1,0 +1,25 @@
+[gd_scene load_steps=6 format=3 uid="uid://bhnv4b7b3uk7w"]
+
+[ext_resource type="Script" uid="uid://blsoujdhpkx1x" path="res://scripts/manager.gd" id="1_bdh1m"]
+[ext_resource type="PackedScene" uid="uid://t0n7a7nd8pso" path="res://scenes/main_menu.tscn" id="2_u52xp"]
+[ext_resource type="PackedScene" uid="uid://jwwi0qmn0xgc" path="res://scenes/main.tscn" id="3_21v6b"]
+[ext_resource type="AudioStream" uid="uid://2ctjsg7dsfis" path="res://audio/calm.ogg" id="3_u52xp"]
+[ext_resource type="AudioStream" uid="uid://bffu2h0gsp445" path="res://audio/mushroom_dance.ogg" id="4_gq280"]
+
+[node name="Manager" type="Node"]
+script = ExtResource("1_bdh1m")
+
+[node name="MainMenu" parent="." instance=ExtResource("2_u52xp")]
+game = ExtResource("3_21v6b")
+
+[node name="MenuAudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_u52xp")
+bus = &"Music"
+parameters/looping = true
+
+[node name="GameAudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_gq280")
+bus = &"Music"
+parameters/looping = true
+
+[connection signal="volume_change" from="MainMenu" to="." method="_on_change_volumen"]

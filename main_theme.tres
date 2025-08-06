@@ -1,0 +1,58 @@
+[gd_resource type="Theme" load_steps=7 format=3 uid="uid://c263mrdh8viob"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_58jnp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gsqoc"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.510418, 0.651359, 0.403416, 1)
+border_width_bottom = 3
+border_color = Color(0.335451, 0.443329, 0.252906, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+shadow_size = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_470mv"]
+bg_color = Color(0.510418, 0.651359, 0.403416, 1)
+border_width_bottom = 3
+border_color = Color(0.335451, 0.443329, 0.252906, 1)
+border_blend = true
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+expand_margin_top = 3.0
+shadow_size = 1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_a2l2q"]
+content_margin_left = 5.0
+content_margin_top = 5.0
+content_margin_right = 5.0
+content_margin_bottom = 5.0
+bg_color = Color(0.510418, 0.651359, 0.403416, 1)
+border_width_bottom = 3
+border_color = Color(0.335451, 0.443329, 0.252906, 1)
+border_blend = true
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0omi4"]
+bg_color = Color(0.509804, 0.65098, 0.403922, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_58jnp"]
+bg_color = Color(0.509804, 0.65098, 0.403922, 1)
+
+[resource]
+Button/font_sizes/font_size = 28
+Button/styles/focus = SubResource("StyleBoxEmpty_58jnp")
+Button/styles/hover = SubResource("StyleBoxFlat_gsqoc")
+Button/styles/normal = SubResource("StyleBoxFlat_470mv")
+Button/styles/pressed = SubResource("StyleBoxFlat_a2l2q")
+HSlider/styles/grabber_area = SubResource("StyleBoxFlat_0omi4")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_58jnp")

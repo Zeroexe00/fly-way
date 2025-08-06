@@ -1,0 +1,16 @@
+extends Resource
+class_name UserPreferences
+
+
+@export_range(0, 1, .05) var music_audio_level: float = 0.4
+@export_range(0, 1, .05) var sfx_audio_level: float = 0.4
+
+func save() -> void:
+	ResourceSaver.save(self, "user://user_prefs.tres")
+	
+	
+static func load_or_create() -> UserPreferences:
+	var res: UserPreferences = load("user://user_prefs.tres") as UserPreferences
+	if !res:
+		res = UserPreferences.new()
+	return res
