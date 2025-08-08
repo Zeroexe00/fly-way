@@ -1,25 +1,33 @@
-[gd_scene load_steps=6 format=3 uid="uid://bhnv4b7b3uk7w"]
+[gd_scene load_steps=8 format=3 uid="uid://bhnv4b7b3uk7w"]
 
-[ext_resource type="Script" uid="uid://blsoujdhpkx1x" path="res://scripts/manager.gd" id="1_bdh1m"]
 [ext_resource type="PackedScene" uid="uid://t0n7a7nd8pso" path="res://scenes/main_menu.tscn" id="2_u52xp"]
 [ext_resource type="PackedScene" uid="uid://jwwi0qmn0xgc" path="res://scenes/main.tscn" id="3_21v6b"]
-[ext_resource type="AudioStream" uid="uid://2ctjsg7dsfis" path="res://audio/calm.ogg" id="3_u52xp"]
-[ext_resource type="AudioStream" uid="uid://bffu2h0gsp445" path="res://audio/mushroom_dance.ogg" id="4_gq280"]
+[ext_resource type="AudioStream" uid="uid://2ctjsg7dsfis" path="res://assets/audio/calm.ogg" id="3_u52xp"]
+[ext_resource type="AudioStream" uid="uid://bffu2h0gsp445" path="res://assets/audio/mushroom_dance.ogg" id="4_gq280"]
+[ext_resource type="Script" uid="uid://dsy4dljfjwnwa" path="res://scripts/game_manager.gd" id="4_o1c0c"]
+[ext_resource type="PackedScene" uid="uid://b17grk0pakm2g" path="res://scenes/game_over.tscn" id="6_cphvb"]
+[ext_resource type="Script" uid="uid://cn6tf4gdvlqgc" path="res://scripts/audio_manager.gd" id="8_j5tnm"]
 
-[node name="Manager" type="Node"]
-script = ExtResource("1_bdh1m")
+[node name="Container" type="Node"]
 
-[node name="MainMenu" parent="." instance=ExtResource("2_u52xp")]
+[node name="GameManager" type="Node3D" parent="."]
+script = ExtResource("4_o1c0c")
+gameOverScene = ExtResource("6_cphvb")
 game = ExtResource("3_21v6b")
 
-[node name="MenuAudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="MainMenu" parent="." instance=ExtResource("2_u52xp")]
+
+[node name="AudioManager" type="Node3D" parent="."]
+script = ExtResource("8_j5tnm")
+
+[node name="MenuAudioStreamPlayer" type="AudioStreamPlayer" parent="AudioManager"]
 stream = ExtResource("3_u52xp")
 bus = &"Music"
 parameters/looping = true
 
-[node name="GameAudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+[node name="GameAudioStreamPlayer" type="AudioStreamPlayer" parent="AudioManager"]
 stream = ExtResource("4_gq280")
 bus = &"Music"
 parameters/looping = true
 
-[connection signal="volume_change" from="MainMenu" to="." method="_on_change_volumen"]
+[connection signal="game_start" from="MainMenu" to="GameManager" method="_on_game_start"]

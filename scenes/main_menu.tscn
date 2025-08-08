@@ -1,11 +1,13 @@
-[gd_scene load_steps=15 format=3 uid="uid://t0n7a7nd8pso"]
+[gd_scene load_steps=17 format=3 uid="uid://t0n7a7nd8pso"]
 
 [ext_resource type="Script" uid="uid://66f4qxsa8ey" path="res://scripts/main_menu.gd" id="1_l6cm7"]
 [ext_resource type="Texture2D" uid="uid://2gpbb83jgtvg" path="res://assets/background/first-background.png" id="2_bqqt6"]
 [ext_resource type="Texture2D" uid="uid://by6tqpuon0fbb" path="res://assets/background/second-background.png" id="3_wu84c"]
 [ext_resource type="Texture2D" uid="uid://bwkekcvj8bthg" path="res://assets/background/third-background.png" id="4_wu84c"]
 [ext_resource type="Theme" uid="uid://c263mrdh8viob" path="res://main_theme.tres" id="5_8ln24"]
-[ext_resource type="Texture2D" uid="uid://dhyr7hoi7epr5" path="res://assets/2D/fenix2d.png" id="6_rtw2f"]
+[ext_resource type="PackedScene" uid="uid://bbryk0qemrif3" path="res://scenes/credits.tscn" id="6_oa1go"]
+[ext_resource type="Texture2D" uid="uid://dhyr7hoi7epr5" path="res://assets/textures/fenix2d.png" id="6_rtw2f"]
+[ext_resource type="Script" uid="uid://btic8o053qwuh" path="res://scripts/bird-2d.gd" id="8_tbmy8"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rtw2f"]
 bg_color = Color(0.639216, 0, 0, 1)
@@ -100,7 +102,7 @@ color = Color(0.0317391, 0.416726, 0.56298, 1)
 [node name="Parallax2D" type="Parallax2D" parent="."]
 repeat_size = Vector2(512, 0)
 autoscroll = Vector2(-5, 0)
-repeat_times = 3
+repeat_times = 6
 follow_viewport = false
 ignore_camera_scroll = true
 screen_offset = Vector2(0, -500)
@@ -113,7 +115,7 @@ texture = ExtResource("2_bqqt6")
 [node name="Parallax2D2" type="Parallax2D" parent="."]
 repeat_size = Vector2(512, 0)
 autoscroll = Vector2(-20, 0)
-repeat_times = 3
+repeat_times = 6
 follow_viewport = false
 ignore_camera_scroll = true
 screen_offset = Vector2(0, -500)
@@ -126,7 +128,7 @@ texture = ExtResource("3_wu84c")
 [node name="Parallax2D3" type="Parallax2D" parent="."]
 repeat_size = Vector2(512, 0)
 autoscroll = Vector2(-20, 0)
-repeat_times = 3
+repeat_times = 6
 follow_viewport = false
 ignore_camera_scroll = true
 screen_offset = Vector2(0, -500)
@@ -229,82 +231,9 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_oa1go")
 theme_override_styles/normal = SubResource("StyleBoxFlat_tbmy8")
 text = "btn_exit"
 
-[node name="Credits" type="Control" parent="."]
+[node name="Credits" parent="." instance=ExtResource("6_oa1go")]
 visible = false
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-
-[node name="ColorRect" type="ColorRect" parent="Credits"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.0117647, 0.572549, 0.666667, 1)
-
-[node name="VBoxContainer" type="VBoxContainer" parent="Credits"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-alignment = 1
-
-[node name="Label" type="Label" parent="Credits/VBoxContainer"]
-layout_mode = 2
-text = "Creditos
-"
-horizontal_alignment = 1
-
-[node name="Label2" type="Label" parent="Credits/VBoxContainer"]
-layout_mode = 2
-text = "Calm BGM - syncopika - https://opengameart.org/content/calm-bgm"
-horizontal_alignment = 1
-
-[node name="Label3" type="Label" parent="Credits/VBoxContainer"]
-layout_mode = 2
-text = "mushroom-dance - bart - https://opengameart.org/content/mushroom-dance"
-horizontal_alignment = 1
-
-[node name="Label4" type="Label" parent="Credits/VBoxContainer"]
-layout_mode = 2
-text = "red_tail_hawk2.wav by wisslgisse -- https://freesound.org/s/54354/ -- License: Attribution 3.0"
-horizontal_alignment = 1
-
-[node name="Label5" type="Label" parent="Credits/VBoxContainer"]
-layout_mode = 2
-text = "Copyright (c) 2011 Angel Koziupa (sudtipos@sudtipos.com), Copyright (c) 2011 Alejandro Paul (sudtipos@sudtipos.com), with Reserved Font Name \"Bubblegum Sans\"
-This Font Software is licensed under the SIL Open Font License, Version 1.1 . This license is copied below, and is also available with a FAQ at: https://openfontlicense.org"
-horizontal_alignment = 1
-
-[node name="Label6" type="Label" parent="Credits/VBoxContainer"]
-layout_mode = 2
-text = "Pepper crunching by Throndronis -- https://freesound.org/s/799514/ -- License: Creative Commons 0"
-horizontal_alignment = 1
-
-[node name="Label7" type="Label" parent="Credits/VBoxContainer"]
-layout_mode = 2
-text = "bird gets hit.wav by 100139062 -- https://freesound.org/s/662504/ -- License: Creative Commons 0"
-horizontal_alignment = 1
-
-[node name="CloseCredits" type="Button" parent="Credits"]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -65.0
-offset_top = 25.0
-offset_right = -36.0
-offset_bottom = 61.0
-grow_horizontal = 0
-theme = ExtResource("5_8ln24")
-text = " X "
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
 position = Vector2(890, 496)
@@ -312,6 +241,7 @@ sprite_frames = SubResource("SpriteFrames_5dd4i")
 autoplay = "default"
 frame = 3
 frame_progress = 1.0
+script = ExtResource("8_tbmy8")
 
 [node name="Label" type="Label" parent="."]
 layout_mode = 0
@@ -328,4 +258,4 @@ text = "instruction"
 [connection signal="pressed" from="VBoxContainer/VBoxContainer/HBoxContainer/Button" to="." method="_on_button_lenguage_ES_pressed"]
 [connection signal="pressed" from="VBoxContainer/VBoxContainer/HBoxContainer/Button2" to="." method="_on_button_lenguage_EN_pressed"]
 [connection signal="pressed" from="VBoxContainer/ExitButton" to="." method="_on_exit_button_pressed"]
-[connection signal="pressed" from="Credits/CloseCredits" to="." method="_on_close_credits_pressed"]
+[connection signal="close_credits" from="Credits" to="." method="_on_close_credits_pressed"]

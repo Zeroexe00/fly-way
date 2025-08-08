@@ -1,0 +1,93 @@
+[gd_scene load_steps=3 format=3 uid="uid://bbryk0qemrif3"]
+
+[ext_resource type="Theme" uid="uid://c263mrdh8viob" path="res://main_theme.tres" id="1_0bpdh"]
+[ext_resource type="Script" uid="uid://bcgww3sdrtf4" path="res://scripts/credits.gd" id="1_2ckv8"]
+
+[node name="Credits" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2ckv8")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0117647, 0.572549, 0.666667, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Label" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "Creditos
+"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "Calm BGM - syncopika - https://opengameart.org/content/calm-bgm"
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "mushroom-dance - bart - https://opengameart.org/content/mushroom-dance"
+horizontal_alignment = 1
+
+[node name="Label4" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "red_tail_hawk2.wav by wisslgisse -- https://freesound.org/s/54354/ -- License: Attribution 3.0"
+horizontal_alignment = 1
+
+[node name="Label5" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "Copyright (c) 2011 Angel Koziupa (sudtipos@sudtipos.com), Copyright (c) 2011 Alejandro Paul (sudtipos@sudtipos.com), with Reserved Font Name \"Bubblegum Sans\"
+This Font Software is licensed under the SIL Open Font License, Version 1.1 . This license is copied below, and is also available with a FAQ at: https://openfontlicense.org"
+horizontal_alignment = 1
+
+[node name="Label6" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "Pepper crunching by Throndronis -- https://freesound.org/s/799514/ -- License: Creative Commons 0"
+horizontal_alignment = 1
+
+[node name="Label7" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "bird gets hit.wav by 100139062 -- https://freesound.org/s/662504/ -- License: Creative Commons 0"
+horizontal_alignment = 1
+
+[node name="Label9" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "0new4y - https://opengameart.org/content/game-over-trumpet-sfx"
+horizontal_alignment = 1
+
+[node name="Label8" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "Creado por ZeroexeDev"
+horizontal_alignment = 1
+
+[node name="CloseCredits" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -74.0
+offset_top = 25.0
+offset_right = -36.0
+offset_bottom = 61.0
+grow_horizontal = 0
+theme = ExtResource("1_0bpdh")
+text = " X "
+
+[connection signal="pressed" from="CloseCredits" to="." method="_on_close_credits_pressed"]

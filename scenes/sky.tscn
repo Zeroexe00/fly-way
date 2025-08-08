@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://drq8h6opulx8o" path="res://scripts/sky.gd" id="1_py8sg"]
 [ext_resource type="Shader" uid="uid://un7gk0e2hdma" path="res://shaders/stylized_sky.gdshader" id="2_4krsh"]
-[ext_resource type="Texture2D" uid="uid://dh64jsti6ijj7" path="res://textures/stars.png" id="3_xeklh"]
+[ext_resource type="Texture2D" uid="uid://dh64jsti6ijj7" path="res://assets/textures/stars.png" id="3_xeklh"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_sugp2"]
 shader = ExtResource("2_4krsh")

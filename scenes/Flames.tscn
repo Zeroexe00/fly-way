@@ -1,24 +1,22 @@
 [gd_scene load_steps=5 format=3 uid="uid://cd1kk6wpuaal4"]
 
-[ext_resource type="Shader" uid="uid://ctbr35o5vn2a5" path="res://fireVFX.tres" id="1_yxu7o"]
+[ext_resource type="Shader" uid="uid://ctbr35o5vn2a5" path="res://shaders/fireVFX.tres" id="1_yxu7o"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_wxxu3"]
 render_priority = 0
 shader = ExtResource("1_yxu7o")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_o6rjg"]
-gravity = Vector3(0, 3, -2)
-color = Color(4, 0.682353, 0.0941176, 1)
-turbulence_enabled = true
-turbulence_noise_scale = 2.0
+gravity = Vector3(0, 1, -2)
+color = Color(4, 0.6, 0, 1)
 turbulence_noise_speed_random = 0.4
 
 [sub_resource type="QuadMesh" id="QuadMesh_vr0k7"]
 
-[node name="Flames" type="Node3D"]
+[node name="flames" type="Node3D"]
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="."]
 material_override = SubResource("ShaderMaterial_wxxu3")
-amount = 2
+amount = 4
 process_material = SubResource("ParticleProcessMaterial_o6rjg")
 draw_pass_1 = SubResource("QuadMesh_vr0k7")

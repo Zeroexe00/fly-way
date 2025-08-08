@@ -17,5 +17,4 @@ func _on_area_3d_body_entered(body: Node3D) -> void:
 		Global.score -= 50
 		Global.hit = true
 		Global.onceSound = true
-		$"../../CharacterBody3D/HitTimer".start()
-		
+		$"../../CharacterFenix/HitTimer".start()
