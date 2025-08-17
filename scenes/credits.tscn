@@ -74,7 +74,7 @@ horizontal_alignment = 1
 
 [node name="Label8" type="Label" parent="VBoxContainer"]
 layout_mode = 2
-text = "Creado por ZeroexeDev"
+text = "Creado con ❤️ por ZeroexeDev"
 horizontal_alignment = 1
 
 [node name="CloseCredits" type="Button" parent="."]
